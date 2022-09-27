@@ -82,7 +82,46 @@ No que diz a respeito da idade deles, podemos identificar a média de idade, e a
 Através desta consulta,  foi possível identificar pouca diferença entre a média e a mínima de idade. No que diz a respeito da idade máxima entre os sexos, a diferença foi de apenas 6 anos. 
 
 Para identificar a média de limite por sexo e faixa etária, foi utilizada a seguinte query:select  avg(limite_credito) as media_limite, sexo, salario_anual from credito where salario_anual != 'na' group by sexo, salario_anual order by media_limite desc
-![MEDIA DE LIMITE](https://user-images.githubusercontent.com/114485168/192620470-35f5bf52-e6f0-421f-8305-b36338af5c20.PNG)
+
+![MEDIA DE LIMITE](https://user-images.githubusercontent.com/114485168/192620787-90843e22-fb70-40a5-97a8-559fe4257946.PNG)
+
+Com isso, temos a informação que o sexo feminino são que possui menor salário anual e consequentemente, os menores limites. 
+
+Sobre a média de idade a partir do sexo e salário anual, foi elaborada a seguinte query: select avg(idade) as media_idade, sexo, salario_anual from credito where salario_anual != 'na' group by sexo, salario_anual order by avg(idade) desc
+
+A partir desta query tivemos o seguinte resultado: 
+
+![media idade e salario anual](https://user-images.githubusercontent.com/114485168/192623378-ae55136b-eedc-4812-a604-ad510001b4d6.PNG)
+
+Através deste resultado observou que:
+* Mulheres com a mesma média de idade dos homens, possuem salário anual menor que dos homens;
+* A menor média de idade é do sexo masculino;
+* Faixas salariais maiores($80k-$120k e +$120K) são correspondentes ao sexo masculino;
+* Mulheres possuem maior média de idade(47) e máximo de $40k-$60K de salário anual;
+* Homens com a média de idade = 47, possui salario anual o dobro do valor que o sexo feminino.
+
+Outro dado que comprova a divergência de valores do salario anual, refere-se a escolaridade. Por meio da query: select  escolaridade, sexo, salario_anual 
+from credito where escolaridade != 'na' and salario_anual != 'na' and escolaridade in('doutorado','mestrado')
+group by sexo, escolaridade, salario_anual nos revelou o seguinte cenário:
+
+![escolaridade e salario](https://user-images.githubusercontent.com/114485168/192629684-2124c5fb-4957-4981-bd9e-116fab437cf5.PNG)
+
+A partir destes dados, observou-se que as mulheres mesmo tendo formação igual a do sexo masculino, recebe valores de salários muito inferiores que do sexo masculino. 
+
+#* Conclusões*
+
+Essas foram algumas análises extraídas do dataset de crédito.
+ Observou alguns insights interessantes:
+* As mulheres mesmo com escolaridade igual, recebem salários menores que os homens;
+* O público masculino é predominante neste dataset de clientes;
+* Homens recebem salários maiores que as mulheres em menor idade;
+* As mulheres possuem menores limites;
+* As  médias de idades entre sexos são próxima ou similares;
+* Não existe salário maior que $60K para o sexo feminino;
+* Os limites não possuem relação com escolaridade e idade.
+
+Através desta análise de dados desvelou que ainda há desigualdade salariais entre sexos, e um estudo mais aprofundado poderia apresentar mais elementos que comprovem que essa ação ainda é muito presente nos dias atuais. 
+
 
 
 
