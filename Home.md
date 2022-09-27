@@ -108,7 +108,7 @@ group by sexo, escolaridade, salario_anual nos revelou o seguinte cenário:
 
 A partir destes dados, observou-se que as mulheres mesmo tendo formação igual a do sexo masculino, recebe valores de salários muito inferiores que do sexo masculino. 
 
-#* Conclusões*
+#  Conclusões
 
 Essas foram algumas análises extraídas do dataset de crédito.
  Observou alguns insights interessantes:
@@ -120,7 +120,7 @@ Essas foram algumas análises extraídas do dataset de crédito.
 * Não existe salário maior que $60K para o sexo feminino;
 * Os limites não possuem relação com escolaridade e idade.
 
-Através desta análise de dados desvelou que ainda há desigualdade salariais entre sexos, e um estudo mais aprofundado poderia apresentar mais elementos que comprovem que essa ação ainda é muito presente nos dias atuais. 
+* **Através desta análise de dados desvelou que ainda há desigualdade salariais entre sexos, e um estudo mais aprofundado poderia apresentar mais elementos que comprovem que essa ação ainda é muito presente nos dias atuais**.
 
 
 
