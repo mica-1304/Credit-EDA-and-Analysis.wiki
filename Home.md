@@ -58,8 +58,33 @@ Query: SELECT DISTINCT salario_anual FROM credito
 
 ![slario anual](https://user-images.githubusercontent.com/114485168/192610728-d6b1c6b8-ad25-4d02-b1c4-dfe669a31a49.PNG)
 
+Obs: Nos campos escolaridade, estado_civil e salario_anual, observou-se a existência de valores nulos, que serão tratados na análise de dados. 
+
 * Quais são os tipos de cartão disponíveis no dataset?
   Query: SELECT DISTINCT tipo_cartao FROM credito
 
 ![tipo_cartao](https://user-images.githubusercontent.com/114485168/192611088-68896df5-8ddb-4409-8adb-dba4fa2ac8fe.PNG)
+
+# *Análise de Dados*
+
+Após a realização da exploração dos dados, será iniciado a análise dos dados e apresentação de insights a partir das informações pertencentes a esse dataset. O primeiro dado a ser explorado, refere-se a comparação das informações dos clientes entre sexo.
+
+Primeiramente, vamos buscar o quantitativo de clientes masculinos e femininos.
+Query: select count(*), sexo from credito group by sexo
+
+![clientes por sexo](https://user-images.githubusercontent.com/114485168/192615353-c8d1d907-fd42-43c0-9d6e-9fdc491ef532.PNG)
+ Através desta primeira consulta, é possível identificar que maioria dos clientes são do sexo masculino. 
+
+No que diz a respeito da idade deles, podemos identificar a média de idade, e a menor e maior idade dos clientes deste dataset. Vamos utilizar a query:select avg(idade) as media_idade, min(idade) as min_idade, max(idade) as max_idade, sexo from credito group by sexo
+ 
+![média por idade](https://user-images.githubusercontent.com/114485168/192616350-7c33eaaf-7477-4286-ad8c-6c211c4cf4a2.PNG)
+
+Através desta consulta,  foi possível identificar pouca diferença entre a média e a mínima de idade. No que diz a respeito da idade máxima entre os sexos, a diferença foi de apenas 6 anos. 
+
+Para identificar a média de limite por sexo e faixa etária, foi utilizada a seguinte query:select  avg(limite_credito) as media_limite, sexo, salario_anual from credito where salario_anual != 'na' group by sexo, salario_anual order by media_limite desc
+![MEDIA DE LIMITE](https://user-images.githubusercontent.com/114485168/192620470-35f5bf52-e6f0-421f-8305-b36338af5c20.PNG)
+
+
+
+ 
 
